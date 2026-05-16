@@ -1,25 +1,122 @@
+:root {
+    --bg-color: #f0f0f0;
+    --text-color: #333;
+    --calc-bg: #333;
+    --display-bg: #eee;
+    --display-text: #000;
+    --btn-bg: #fff;
+    --btn-text: #000;
+    --btn-hover: #ddd;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #f0f0f0;
+    --calc-bg: #2d2d2d;
+    --display-bg: #1e1e1e;
+    --display-text: #fff;
+    --btn-bg: #3d3d3d;
+    --btn-text: #fff;
+    --btn-hover: #4d4d4d;
+}
+
 body {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-color: #f0f0f0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     margin: 0;
     font-family: sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 290px;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    font-size: 20px;
+    margin: 0;
+}
+
+/* Theme Switch Toggle */
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 24px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
 }
 
 .calculator {
-    background-color: #333;
+    background-color: var(--calc-bg);
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     width: 250px;
+    transition: background-color 0.3s;
 }
 
 #display {
     width: 100%;
     height: 50px;
-    background-color: #eee;
+    background-color: var(--display-bg);
+    color: var(--display-text);
     border: none;
     text-align: right;
     font-size: 24px;
@@ -28,6 +125,7 @@ body {
     margin-bottom: 10px;
     border-radius: 5px;
     outline: none;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .buttons {
@@ -42,12 +140,13 @@ body {
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    background-color: #fff;
-    transition: background-color 0.2s;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .btn:hover {
-    background-color: #ddd;
+    background-color: var(--btn-hover);
 }
 
 .operator {
